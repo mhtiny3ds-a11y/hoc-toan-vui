@@ -8,6 +8,30 @@ const range = (a, b, s = 1) => { const o = []; for (let i = a; s > 0 ? i <= b : 
 const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const stripTags = s => String(s).replace(/<[^>]+>/g, '');
 
+/* Chuyển câu hiển thị thành câu để giọng đọc tiếng Việt đọc tự nhiên:
+   - "?" cuối câu hỏi giữ nguyên (chỉ là ngữ điệu); "?" là ô trống trong phép tính mới đọc "mấy"
+   - đọc dấu phép tính: cộng, trừ, nhân, chia, bằng, lớn hơn, bé hơn
+   - bỏ emoji, đọc tiền "1.000đ" thành "1000 đồng", "1–3" thành "1 đến 3" */
+function speakText(html) {
+  // thẻ in đậm/nghiêng bỏ đi không chèn khoảng trắng; thẻ khối (p, div…) thay bằng khoảng trắng
+  let t = String(html).replace(/<\/?(b|i|em|strong|span|small|u|sup|sub)\b[^>]*>/g, '').replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  t = t.replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}️‍⃣]/gu, '');
+  t = t.replace(/(\d)\.(?=\d{3}\b)/g, '$1');                                 // 50.000 → 50000
+  t = t.replace(/(\d)\s*đ(?!\p{L})/gu, '$1 đồng');
+  t = t.replace(/\s*\/\s*(tuần|ngày|bài|tháng|lần)(?!\p{L})/gu, ' mỗi $1');           // "50 sao/tuần" → "50 sao mỗi tuần"
+  t = t.replace(/(\d)\s*[–-]\s*(\d)/g, '$1 đến $2');                          // 1–3 → 1 đến 3
+  t = t.replace(/(\d)\s*\/\s*(\d)/g, '$1 trên $2');                           // 6/50 → 6 trên 50
+  t = t.replace(/(\d)\s*\?\s*(\d)/g, '$1, ô trống, $2');                      // "5 ? 3" khi chọn dấu
+  t = t.replace(/(^|[\s(=+−×:,])\?(?=\s*($|[=+−×:),.]|\d))/g, '$1 mấy ');     // ô trống trong phép tính
+  t = t.replace(/(^|\()\s*\+\s*(?=\d)/g, '$1thêm ');                         // "(+2 sao)" → "thêm 2 sao"
+  t = t.replace(/(\p{L})\s*\/\s*(\p{L})/gu, '$1 hoặc $2');                   // "lego/hộp" → "lego hoặc hộp"
+  t = t.replace(/\s*−\s*/g, ' trừ ').replace(/\s*×\s*/g, ' nhân ').replace(/\s*\+\s*/g, ' cộng ');
+  t = t.replace(/(\d)\s+:\s+(\d)/g, '$1 chia $2').replace(/\s*=\s*/g, ' bằng ');
+  t = t.replace(/(\d)\s*>\s*(\d)/g, '$1 lớn hơn $2').replace(/(\d)\s*<\s*(\d)/g, '$1 bé hơn $2');
+  t = t.replace(/[→←↓↑]/g, ', ').replace(/·/g, ', ').replace(/…/g, '...').replace(/[|]/g, ', ');
+  return t.replace(/\s+([,.!?:;])/g, '$1').replace(/\s{2,}/g, ' ').replace(/,\s*,/g, ',').trim();
+}
+
 const NUM_VI = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín', 'mười'];
 const ORD_VI = ['', 'thứ nhất', 'thứ hai', 'thứ ba', 'thứ tư', 'thứ năm', 'thứ sáu', 'thứ bảy', 'thứ tám'];
 const THINGS = [['🍎', 'quả táo'], ['🐟', 'con cá'], ['⭐', 'ngôi sao'], ['🎈', 'quả bóng bay'], ['🐤', 'chú gà con'], ['🌸', 'bông hoa'], ['🚗', 'chiếc xe'], ['🍪', 'cái bánh'], ['🦋', 'con bướm'], ['🍓', 'quả dâu'], ['🐞', 'con bọ rùa'], ['🍌', 'quả chuối']];
