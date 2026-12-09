@@ -114,7 +114,7 @@ function go(view, extra = {}) { Object.assign(UI, { view, err: '', pin: '', shee
 let VOICE = null;
 function pickVoice() { try { const vs = speechSynthesis.getVoices(); VOICE = vs.find(v => /vi[-_]VN/i.test(v.lang)) || vs.find(v => /^vi/i.test(v.lang)) || null; } catch (e) { } }
 function say(html) {
-  try { if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(stripTags(html).replace(/[−]/g, ' trừ ').replace(/×/g, ' nhân ').replace(/ : /g, ' chia ').replace(/\+/g, ' cộng ').replace(/=/g, ' bằng ').replace(/\?/g, ' mấy ')); u.lang = 'vi-VN'; if (VOICE) u.voice = VOICE; u.rate = .95; speechSynthesis.speak(u); } catch (e) { }
+  try { if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const text = speakText(html); if (!text) return; const u = new SpeechSynthesisUtterance(text); u.lang = 'vi-VN'; if (VOICE) u.voice = VOICE; u.rate = .95; speechSynthesis.speak(u); } catch (e) { }
 }
 let AC;
 function beep(kind) {
