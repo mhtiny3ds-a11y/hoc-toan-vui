@@ -256,3 +256,21 @@ details summary{cursor:pointer;font-weight:800}
 .pet.grow{animation:grow 1.2s ease .9s both}@keyframes grow{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 .pet.wobble{animation:wobble 1.6s ease-in-out infinite}@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 .pet .wag{transform-origin:114px 122px;animation:wag .8s ease-in-out infinite}@keyframes wag{50%{transform:rotate(14deg)}}
+
+/* game đua xe */
+.race-wrap{display:flex;justify-content:center}.race-wrap canvas{border-radius:22px;border:3px solid var(--line);box-shadow:var(--shadow);touch-action:none;max-width:100%}
+.race-ctl{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+.btn.round-lg{min-height:88px;flex-direction:column;gap:2px;font-size:30px;border-radius:24px;user-select:none;-webkit-user-select:none;touch-action:none}
+.btn.round-lg span{font-size:13px;letter-spacing:.04em}
+#race-gas.on{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--red) 65%,#000);filter:brightness(1.08)}
+.race-cta{font-size:20px;animation:pulseBtn 1.6s ease-in-out infinite}@keyframes pulseBtn{50%{transform:scale(1.03)}}
+.race-done{display:flex;flex-direction:column;gap:14px}
+.cup{font-size:110px;text-align:center;line-height:1;animation:cupIn .9s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18))}
+@keyframes cupIn{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end}
+.pod{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;text-align:center}
+.pod .pe{font-size:36px;animation:bob 2s ease-in-out infinite}.pod b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbar{width:100%;border-radius:14px 14px 6px 6px;background:var(--cc);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px;font-size:26px;box-shadow:inset 0 -6px 0 #0002}
+.pbar span{font-family:var(--f-display);font-size:26px;line-height:1}
+.pod.p1 .pbar{height:120px}.pod.p2 .pbar{height:88px}.pod.p3 .pbar{height:66px}
+canvas.fireworks{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:70}

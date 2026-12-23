@@ -39,6 +39,15 @@ Nội dung nằm trong `js/curriculum.js`, mỗi bài một dòng. Dạng bài v
 
 App nhắc ba mẹ ở màn chào, bản đồ học, trang bài học, màn kết quả và khu vực ba mẹ: *"Ba mẹ ơi, dành 10 phút mỗi ngày đồng hành cùng Su và con nhé"*.
 
+## Đua xe phần thưởng
+
+Học xong một bài (được ít nhất 1 sao), màn kết quả có nút **🏁 Đua xe nhận cúp!** (mỗi bài một lượt đua).
+
+- Game 2D vẽ bằng canvas (`js/race.js`): đường đua khép kín, uốn lượn mềm như viền một green sân golf, có vạch xuất phát ô caro, cây và lá cờ golf ở giữa.
+- 3 xe: xe của con (hình đại diện của con), xe **Khủng long Su** và xe **Ong Bi**. Đua 2 vòng, có đếm ngược 3-2-1-ĐI!.
+- **Giữ nút ⛽** để xe chạy (máy tính: phím Space). Mỗi sao vừa đạt = 1 lượt **🚀 Turbo** (phím T).
+- Về đích: xe thắng nhận **cúp 🏆**, bục 1-2-3 kèm huy chương, **pháo hoa** và **tiếng vỗ tay**; Su đọc lời chúc mừng.
+
 ## Thú cưng
 
 Ngoài hũ sao, mỗi con chọn nuôi một bạn ở tab **Thú cưng**: **Rồng Lửa**, **Mèo Mây** hoặc **Cún Sao**, và tự đặt tên.
