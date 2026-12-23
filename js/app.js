@@ -134,7 +134,7 @@ const backBtn = (act = 'home', data = '') => `<button class="x" data-act="${act}
 function render() {
   const app = $('#app'); let html = '';
   const v = UI.view;
-  const views = { welcome: vWelcome, parentLogin: vParentLogin, forgot: vForgot, register: vRegister, family: vFamilyFind, profiles: vProfiles, pin: vPin, child: vChild, parent: vParent, parentLock: vParentLock, lesson: vLesson, result: vResult, about: vAbout };
+  const views = { welcome: vWelcome, parentLogin: vParentLogin, forgot: vForgot, register: vRegister, family: vFamilyFind, profiles: vProfiles, pin: vPin, child: vChild, parent: vParent, parentLock: vParentLock, lesson: vLesson, result: vResult, about: vAbout, race: vRace };
   html = (views[v] || vWelcome)();
   app.className = (v === 'child' || v === 'parent') ? '' : 'bare';
   // giữ vị trí cuộn trong bảng nổi (ví dụ danh sách mở khóa bài) khi vẽ lại
@@ -145,6 +145,7 @@ function render() {
   afterRender();
 }
 function afterRender() {
+  if (UI.view === 'race') raceMount();
   const fl = $('.qvis .flash'); if (fl && !fl.dataset.t) { fl.dataset.t = 1; setTimeout(() => { const x = $('.qvis .flash'); if (x) x.classList.add('gone'); }, 1600); }
 }
 
@@ -516,7 +517,8 @@ function vResult() {
     ${remindBox()}
     ${R.kind === 'lesson' && R.stars ? sayBox(bi('happy', 52), `Nhiệm vụ ở nhà: ${esc(R.l.mission)} <b>(+2 sao)</b>`, false) : ''}
     <div class="stack">
-      ${R.stars ? '<button class="btn block" data-act="toMap">Tiếp tục hành trình →</button>' : ''}
+      ${R.stars && !R.raced ? '<button class="btn gold block race-cta" data-act="race">🏁 Đua xe nhận cúp!</button>' : ''}
+      ${R.stars ? `<button class="btn ${R.raced ? '' : 'ghost'} block" data-act="toMap">Tiếp tục hành trình →</button>` : ''}
       <button class="btn ${R.stars ? 'ghost' : ''} block" data-act="retry">↻ Học lại</button>
       ${R.stars ? '' : '<button class="btn ghost block" data-act="toMap">Về bản đồ</button>'}
     </div></div>`;
@@ -752,6 +754,8 @@ document.addEventListener('click', async e => {
     case 'bldCheck': answer(UI.les.build); break;
     case 'quitLesson': UI.les = null; go('child'); break;
     case 'retry': { const R = UI.result; const s = R.s; const idx = nodesOf(s).findIndex(n => n.key === (R.kind === 'lesson' ? R.l.id : `s${s}c${R.k}`)); startNode(s, idx); break; }
+    case 'race': if (UI.result) UI.result.raced = true; RACE = null; go('race'); break;
+    case 'raceHome': RACE = null; document.querySelectorAll('canvas.fireworks').forEach(x => x.remove()); UI.tab = 'learn'; UI.season = UI.result?.s || UI.season; go('child'); break;
     case 'toMap': UI.tab = 'learn'; UI.season = UI.result?.s || UI.season; go('child'); break;
     case 'missionDone': { const p = prog(f, UI.cid); p.missions[d.id] = { status: 'pending', ts: Date.now() }; save(); beep('ok'); toast('Đã gửi! Chờ ba mẹ xác nhận nhé 🐝'); break; }
     case 'toggleSpeak': break;
