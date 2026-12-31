@@ -41,12 +41,22 @@ App nhắc ba mẹ ở màn chào, bản đồ học, trang bài học, màn k�
 
 ## Đua xe phần thưởng
 
-Học xong một bài (được ít nhất 1 sao), màn kết quả có nút **🏁 Đua xe nhận cúp!** (mỗi bài một lượt đua).
+Học xong một bài (được ít nhất 1 sao), màn kết quả có nút **🏁 Đua xe nhận cúp!** (mỗi bài một lượt đua). Con chọn một trong **7 đường đua**, mở dần theo số bài đã học (ba mẹ bật "mở khóa toàn bộ" thì mở hết):
 
-- Game 2D vẽ bằng canvas (`js/race.js`): đường đua khép kín, uốn lượn mềm như viền một green sân golf, có vạch xuất phát ô caro, cây và lá cờ golf ở giữa.
+| Đường đua | Mở khi học xong | Hình dạng và điểm đặc biệt |
+|---|---|---|
+| ⛳ Sân Golf Xanh | ngay từ đầu | Uốn lượn mềm như viền green, lá cờ golf ở giữa |
+| 🏖️ Bãi Biển Nắng | 3 bài | Vòng quanh hồ nước có sóng, hàng dừa; 2 mũi tên tăng tốc |
+| 🍭 Xứ Sở Kẹo Ngọt | 8 bài | Đường sô-cô-la 4 khúc cua hình bông hoa, kẹo mút |
+| 🏔️ Núi Tuyết Trắng | 15 bài | Đường băng trơn: xe tăng tốc chậm hơn, cây thông phủ tuyết |
+| 🌵 Sa Mạc Xương Rồng | 25 bài | Tam giác bo tròn giữa cồn cát, xương rồng, đá đỏ; 3 mũi tên |
+| 🌃 Phố Đêm Rực Rỡ | 40 bài | Đường phố vuông 4 góc cua gắt, nhà cao tầng sáng đèn; 4 mũi tên |
+| 🚀 Đường Đua Vũ Trụ | 60 bài | Đường số 8 có chỗ hai làn cắt nhau, sao lấp lánh, viền phát sáng |
+
+- Game 2D vẽ bằng canvas (`js/race.js`, mảng `RACE_TRACKS`): mỗi đường là một hàm hình dạng khép kín, màu sắc và đồ trang trí riêng.
 - 3 xe: xe của con (hình đại diện của con), xe **Khủng long Su** và xe **Ong Bi**. Đua 2 vòng, có đếm ngược 3-2-1-ĐI!.
-- **Giữ nút ⛽** để xe chạy (máy tính: phím Space). Mỗi sao vừa đạt = 1 lượt **🚀 Turbo** (phím T).
-- Về đích: xe thắng nhận **cúp 🏆**, bục 1-2-3 kèm huy chương, **pháo hoa** và **tiếng vỗ tay**; Su đọc lời chúc mừng.
+- **Giữ nút ⛽** để xe chạy (máy tính: phím Space). Mỗi sao vừa đạt = 1 lượt **🚀 Turbo** (phím T). Chạy qua **mũi tên vàng** trên đường được tăng tốc một chút.
+- Về đích: xe thắng nhận **cúp 🏆**, bục 1-2-3 kèm huy chương, **pháo hoa** và **tiếng vỗ tay**. Mỗi lần con về nhất được thêm một cúp cho đường đó (hiện trên thẻ chọn đường).
 
 ## Thú cưng
 
