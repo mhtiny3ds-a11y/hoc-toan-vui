@@ -754,8 +754,10 @@ document.addEventListener('click', async e => {
     case 'bldCheck': answer(UI.les.build); break;
     case 'quitLesson': UI.les = null; go('child'); break;
     case 'retry': { const R = UI.result; const s = R.s; const idx = nodesOf(s).findIndex(n => n.key === (R.kind === 'lesson' ? R.l.id : `s${s}c${R.k}`)); startNode(s, idx); break; }
-    case 'race': if (UI.result) UI.result.raced = true; RACE = null; go('race'); break;
-    case 'raceHome': RACE = null; document.querySelectorAll('canvas.fireworks').forEach(x => x.remove()); UI.tab = 'learn'; UI.season = UI.result?.s || UI.season; go('child'); break;
+    case 'race': if (UI.result) UI.result.raced = true; RACE = null; UI.raceTrack = null; go('race'); break;
+    case 'raceTrack': { const p = prog(f, UI.cid); p.raceTrack = d.id; save(); RACE = null; UI.raceTrack = d.id; go('race'); break; }
+    case 'raceLocked': toast(`Con học thêm ${d.need} bài để mở đường đua này nhé!`); break;
+    case 'raceHome': RACE = null; UI.raceTrack = null; document.querySelectorAll('canvas.fireworks').forEach(x => x.remove()); UI.tab = 'learn'; UI.season = UI.result?.s || UI.season; go('child'); break;
     case 'toMap': UI.tab = 'learn'; UI.season = UI.result?.s || UI.season; go('child'); break;
     case 'missionDone': { const p = prog(f, UI.cid); p.missions[d.id] = { status: 'pending', ts: Date.now() }; save(); beep('ok'); toast('Đã gửi! Chờ ba mẹ xác nhận nhé 🐝'); break; }
     case 'toggleSpeak': break;

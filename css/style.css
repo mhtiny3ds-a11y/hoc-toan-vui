@@ -274,3 +274,13 @@ details summary{cursor:pointer;font-weight:800}
 .pbar span{font-family:var(--f-display);font-size:26px;line-height:1}
 .pod.p1 .pbar{height:120px}.pod.p2 .pbar{height:88px}.pod.p3 .pbar{height:66px}
 canvas.fireworks{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:70}
+
+/* chọn đường đua */
+.track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.track-card{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px 8px 10px;border-radius:18px;background:var(--surface);border:2.5px solid var(--line);box-shadow:var(--shadow);text-align:left}
+.track-card canvas{width:100%;height:auto;aspect-ratio:300/224;border-radius:12px;display:block}
+.track-card b{font-family:var(--f-display);font-size:15px;line-height:1.2}
+.track-card .tiny{font-weight:800;color:var(--ink-2)}
+.track-card.on{border-color:var(--jade);background:var(--jade-soft)}
+.track-card.locked canvas{filter:grayscale(.9) brightness(1.05);opacity:.55}
+.track-card.locked b{color:var(--ink-3)}
